@@ -42,7 +42,6 @@ Payload reference: `.claude/skills/payload/SKILL.md`, then `.claude/skills/paylo
 | `docker/security-check.mjs`, `src/endpoints/security.ts`, `src/components/admin/Security/` | The security check: runs before `pnpm ship`, on the server before every update (critical problems stop it going live), daily, and from Settings > Security. The optional Deep check add-on (Opengrep with `docker/deep-check-rules.yaml`) is installed and run by `docker/supervisor.mjs`; the optional Scan my site add-on (ZAP and Nuclei, scans only the site's own address) is `docker/site-scan.mjs` |
 | `src/endpoints/siteCode.ts`, `src/siteCode/` | `/api/site-code/*`: admin only, password asked again for anything that changes the live site |
 | `docker/supervisor.mjs` | Runs the site in Docker and replaces its code safely (backup, build, check, switch, roll back) |
-| `docker/upgrade.mjs` | **Update UltimaPress** in Site code: brings a site's own features over to a new UltimaPress (three-way merge), then the usual steps |
 | `scripts/ship.mjs` | `pnpm ship`: sends this folder to the owner's site, where it waits for their password |
 | `src/app/(frontend)/` | Public website routes |
 | `src/app/(frontend)/globals.css` | Theme tokens and the four templates (`html[data-template=...]`) |
@@ -120,24 +119,29 @@ with malicious input, what does it expose to someone not logged in. Then run
 
 ## Putting changes live
 
-When the owner says "put it live" (or "ship it", "publish my changes"):
+When the work is done, or the owner says "put it live" (or "ship it", "publish my changes"),
+hand it back as a zip the owner uploads. Do not run `pnpm ship` or offer it unless the owner
+asks for it by name.
 
 1. Run `npx tsc --noEmit` and `node docker/security-check.mjs`, and fix anything they report.
    A version that does not build, or has a critical security problem, is refused by the site.
-2. Run `pnpm ship` (or `node scripts/ship.mjs`). It packs this folder and sends it to their
-   site. If it says no site is set up, ask the owner to open **Build > Site code** in their
-   admin, create a deploy key and give you the line it shows, then run that line.
-3. Tell the owner to open **Site code** in their admin and confirm with their password.
+2. Zip the folder for upload: files at the root of the zip (the same layout as the zip
+   downloaded from Site code), without `node_modules`, `.next`, build caches, `.git`, `.env`
+   files or `.ultimapress-deploy.json`. Name it after the change, for example
+   `my-site-bookings.zip`, and put it next to the folder.
+3. Tell the owner to upload the zip in **Build > Site code** and confirm with their password.
    Nothing is live until they do. The site backs up their content, builds the new version
    and switches to it only if it starts.
+4. If the change added a collection, global or AI tool, also tell the owner to open
+   **Build > AI connections**, tick find, create, update and delete for it on their
+   connection, save, and start a new chat in their AI app so it picks up the new tools.
 
-If the owner gives you code downloaded from **Site code** after an UltimaPress update that
-"needs Claude", some files contain both versions between `<<<<<<< your site` and `>>>>>>>`
-markers. Combine them so the owner's features work with the new UltimaPress, remove every
-marker (search the whole folder), run the type and security checks, then put it live.
+If the owner asks for `pnpm ship` by name, run `pnpm ship` (or `node scripts/ship.mjs`). If it
+says no site is set up, ask the owner to open **Build > Site code**, create a deploy key and
+give you the line it shows, then run that line. They still confirm in Site code.
 
 If the Site code page shows that an update did not go live, ask the owner for the text under
-"What happened", fix the cause and ship again. Never ask for, store or send the owner's
+"What happened", fix the cause and make a new zip. Never ask for, store or send the owner's
 admin password, and never commit `.ultimapress-deploy.json`.
 
 ## Recipes
@@ -173,6 +177,6 @@ pnpm payload migrate:create <name>
 pnpm generate:importmap  # after adding admin components
 npx tsc --noEmit         # type check
 node docker/security-check.mjs  # security check (also runs in pnpm ship and on the server)
-pnpm ship                # send this folder to the owner's site (they confirm in Site code)
+pnpm ship                # only when the owner asks: send this folder to their site (they confirm in Site code)
 ./update.sh               # on the server (sites installed from the files): back up, then rebuild
 ```
