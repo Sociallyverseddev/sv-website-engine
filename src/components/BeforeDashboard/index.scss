@@ -67,7 +67,7 @@
     box-shadow: 0 6px 18px rgba(123, 43, 255, 0.25);
     &:hover {
       transform: translateY(-1px);
-      box-shadow: 0 10px 26px rgba(242, 28, 217, 0.28);
+      box-shadow: 0 10px 26px rgba(8, 145, 178, 0.28);
     }
     &:disabled {
       opacity: 0.6;
@@ -120,10 +120,10 @@
     z-index: -1;
     background:
       radial-gradient(520px 300px at 0% 0%, rgba(0, 224, 255, 0.35), transparent 65%),
-      radial-gradient(560px 340px at 35% 120%, rgba(31, 59, 255, 0.45), transparent 65%),
-      radial-gradient(600px 320px at 75% -10%, rgba(138, 43, 255, 0.55), transparent 65%),
-      radial-gradient(520px 300px at 100% 60%, rgba(242, 28, 217, 0.45), transparent 65%),
-      radial-gradient(420px 260px at 100% 120%, rgba(255, 122, 26, 0.4), transparent 65%);
+      radial-gradient(560px 340px at 35% 120%, rgba(37, 99, 235, 0.45), transparent 65%),
+      radial-gradient(600px 320px at 75% -10%, rgba(59, 130, 246, 0.55), transparent 65%),
+      radial-gradient(520px 300px at 100% 60%, rgba(8, 145, 178, 0.45), transparent 65%),
+      radial-gradient(420px 260px at 100% 120%, rgba(14, 116, 144, 0.4), transparent 65%);
     &::after {
       content: '';
       position: absolute;
@@ -212,7 +212,7 @@
       background: rgba(77, 255, 176, 0.12);
     }
     &.is-off {
-      color: #ffc21f;
+      color: #67e8f9;
       background: rgba(255, 194, 31, 0.14);
     }
     &.is-version {
@@ -254,7 +254,7 @@
       min-width: 0;
     }
     &.is-alert .up-dash__stat-icon {
-      background: linear-gradient(135deg, #ff7a1a, #ffc21f);
+      background: linear-gradient(135deg, #0e7490, #67e8f9);
     }
   }
   &__stat-icon {
@@ -266,11 +266,11 @@
     color: #fff;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
   }
-  &__stat:nth-child(1) .up-dash__stat-icon { background: linear-gradient(135deg, #00e0ff, #1f3bff); }
-  &__stat:nth-child(2) .up-dash__stat-icon { background: linear-gradient(135deg, #1f3bff, #8a2bff); }
-  &__stat:nth-child(3):not(.is-alert) .up-dash__stat-icon { background: linear-gradient(135deg, #8a2bff, #f21cd9); }
-  &__stat:nth-child(4) .up-dash__stat-icon { background: linear-gradient(135deg, #f21cd9, #ff2d6b); }
-  &__stat:nth-child(5) .up-dash__stat-icon { background: linear-gradient(135deg, #ff7a1a, #ffc21f); }
+  &__stat:nth-child(1) .up-dash__stat-icon { background: linear-gradient(135deg, #06b6d4, #2563eb); }
+  &__stat:nth-child(2) .up-dash__stat-icon { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+  &__stat:nth-child(3):not(.is-alert) .up-dash__stat-icon { background: linear-gradient(135deg, #3b82f6, #0891b2); }
+  &__stat:nth-child(4) .up-dash__stat-icon { background: linear-gradient(135deg, #0891b2, #0e7490); }
+  &__stat:nth-child(5) .up-dash__stat-icon { background: linear-gradient(135deg, #0e7490, #67e8f9); }
   &__stat-value {
     font-size: 24px;
     font-weight: 800;
@@ -502,8 +502,8 @@
   color: #fff;
   border: 0;
   background:
-    radial-gradient(420px 240px at 100% 0%, rgba(242, 28, 217, 0.28), transparent 70%),
-    radial-gradient(480px 260px at 0% 100%, rgba(31, 59, 255, 0.32), transparent 70%),
+    radial-gradient(420px 240px at 100% 0%, rgba(8, 145, 178, 0.28), transparent 70%),
+    radial-gradient(480px 260px at 0% 100%, rgba(37, 99, 235, 0.32), transparent 70%),
     #120c26;
   &::before {
     /* Gradient border in the logo colours */
@@ -551,7 +551,7 @@
     place-items: center;
     background: var(--up-gradient-cool);
     color: #fff;
-    box-shadow: 0 8px 22px rgba(138, 43, 255, 0.45);
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.45);
   }
   &__tabs {
     display: inline-flex;
@@ -601,7 +601,7 @@
     background-size: 160% 100%;
     background-position: 0% 50%;
     cursor: pointer;
-    box-shadow: 0 10px 28px rgba(242, 28, 217, 0.35);
+    box-shadow: 0 10px 28px rgba(8, 145, 178, 0.35);
     transition: background-position 0.4s, transform 0.15s;
     &:hover {
       background-position: 100% 50%;
@@ -801,6 +801,6 @@
     color: #4dffb0;
   }
   &.is-off {
-    color: #ffc21f;
+    color: #67e8f9;
   }
 }

@@ -47,6 +47,7 @@ export const isNewer = (a: string, b: string) => {
  * version already on the server (after Update in Docker Manager) while the site runs its own.
  */
 export async function availableUpdate(): Promise<string | null> {
+  if (process.env.SV_MANAGED_BUILD === '1') return null
   if (siteCodeAvailable()) {
     const res = await supervisor('/upgrade').catch(() => null)
     if (res?.ok) return res.data.available ? String(res.data.target || '') || null : null

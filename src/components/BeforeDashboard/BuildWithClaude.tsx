@@ -87,7 +87,7 @@ export function BuildWithClaude({
           <Icon name="sparkles" />
         </span>
         <div>
-          <h2 className="up-dash__h">Build with AI</h2>
+          <h2 className="up-dash__h">Build with Versed AI</h2>
           <p>Connect Claude, ChatGPT or another AI to this site, then just ask.</p>
         </div>
       </div>

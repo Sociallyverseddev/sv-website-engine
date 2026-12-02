@@ -36,7 +36,7 @@ async function smtpSettings(payload: Payload): Promise<Smtp | null> {
         user: s.smtpUser || undefined,
         pass: s.smtpPass || undefined,
         fromAddress: s.fromAddress || s.smtpUser || 'no-reply@example.com',
-        fromName: s.fromName || 'UltimaPress',
+        fromName: s.fromName || 'Versed Sites',
       }
     }
   } catch {
@@ -51,7 +51,7 @@ async function smtpSettings(payload: Payload): Promise<Smtp | null> {
       user: process.env.SMTP_USER || undefined,
       pass: process.env.SMTP_PASS || undefined,
       fromAddress: process.env.SMTP_FROM_ADDRESS || 'no-reply@example.com',
-      fromName: process.env.SMTP_FROM_NAME || 'UltimaPress',
+      fromName: process.env.SMTP_FROM_NAME || 'Versed Sites',
     }
   }
   cached = { at: Date.now(), smtp }
@@ -91,7 +91,7 @@ async function logEmail(payload: Payload, message: SendEmailOptions, status: 'se
 export const settingsEmailAdapter = (): EmailAdapter => ({ payload }) => ({
   name: 'ultimapress-email',
   defaultFromAddress: process.env.SMTP_FROM_ADDRESS || 'no-reply@example.com',
-  defaultFromName: process.env.SMTP_FROM_NAME || 'UltimaPress',
+  defaultFromName: process.env.SMTP_FROM_NAME || 'Versed Sites',
   sendEmail: async (message: SendEmailOptions) => {
     const smtp = await smtpSettings(payload)
     if (!smtp) {

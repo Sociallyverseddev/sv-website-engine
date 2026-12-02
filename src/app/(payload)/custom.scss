@@ -9,20 +9,20 @@
 
 :root {
   /* Brand */
-  --up-cyan: #00e0ff;
-  --up-blue: #1f3bff;
-  --up-violet: #7b2bff;
-  --up-magenta: #f21cd9;
-  --up-pink: #ff2d6b;
-  --up-orange: #ff7a1a;
-  --up-yellow: #ffc21f;
-  --up-gradient: linear-gradient(100deg, #00e0ff 0%, #1f3bff 24%, #8a2bff 46%, #f21cd9 64%, #ff4d4d 82%, #ffc21f 100%);
-  --up-gradient-cool: linear-gradient(135deg, #1f3bff 0%, #8a2bff 55%, #f21cd9 100%);
+  --up-cyan: #06b6d4;
+  --up-blue: #2563eb;
+  --up-violet: #2563eb;
+  --up-magenta: #0891b2;
+  --up-pink: #0e7490;
+  --up-orange: #0e7490;
+  --up-yellow: #67e8f9;
+  --up-gradient: linear-gradient(100deg, #06b6d4 0%, #2563eb 24%, #3b82f6 46%, #0891b2 64%, #0284c7 82%, #67e8f9 100%);
+  --up-gradient-cool: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #0891b2 100%);
 
   /* Light mode */
-  --up-accent: #7b2bff;
-  --up-accent-strong: #6418f0;
-  --up-accent-soft: #f1eaff;
+  --up-accent: #2563eb;
+  --up-accent-strong: #1d4ed8;
+  --up-accent-soft: #eff6ff;
   --up-ink: #15121f;
   --up-muted: #6e6a80;
   --up-canvas: #f6f5fb;
@@ -41,26 +41,26 @@
 }
 
 html[data-theme='dark'] {
-  --up-accent: #a274ff;
-  --up-accent-strong: #b88fff;
-  --up-accent-soft: rgba(138, 43, 255, 0.18);
+  --up-accent: #60a5fa;
+  --up-accent-strong: #93c5fd;
+  --up-accent-soft: rgba(59, 130, 246, 0.18);
   --up-ink: #f4f1fb;
   --up-muted: #a29cb8;
-  --up-canvas: #0b0816;
-  --up-side: #100c1d;
-  --up-line: #251e3a;
-  --up-card: #151025;
-  --up-hover: #1d1631;
+  --up-canvas: #0c1220;
+  --up-side: #101827;
+  --up-line: #263448;
+  --up-card: #152033;
+  --up-hover: #1e293b;
   --up-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   --up-shadow-hover: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(162, 116, 255, 0.25);
 
   /* Payload's own surfaces, tinted to match */
-  --theme-bg: #0b0816;
+  --theme-bg: #0c1220;
   --theme-input-bg: #120e21;
-  --theme-elevation-0: #0b0816;
-  --theme-elevation-50: #151025;
+  --theme-elevation-0: #0c1220;
+  --theme-elevation-50: #152033;
   --theme-elevation-100: #1b1530;
-  --theme-elevation-150: #251e3a;
+  --theme-elevation-150: #263448;
   --theme-elevation-200: #2e2647;
 }
 
@@ -90,8 +90,8 @@ body {
 }
 html[data-theme='dark'] .template-default__wrap {
   background-image:
-    radial-gradient(900px 480px at 100% -10%, rgba(242, 28, 217, 0.12), transparent 70%),
-    radial-gradient(800px 480px at 30% -20%, rgba(31, 59, 255, 0.14), transparent 70%);
+    radial-gradient(900px 480px at 100% -10%, rgba(8, 145, 178, 0.12), transparent 70%),
+    radial-gradient(800px 480px at 30% -20%, rgba(37, 99, 235, 0.14), transparent 70%);
 }
 
 /* Login logo */
@@ -156,7 +156,7 @@ html[data-theme='dark'] .template-default__wrap {
   box-shadow: 0 6px 18px rgba(123, 43, 255, 0.28);
 }
 .btn--style-primary:hover {
-  box-shadow: 0 8px 24px rgba(242, 28, 217, 0.3);
+  box-shadow: 0 8px 24px rgba(8, 145, 178, 0.3);
 }
 .btn--style-primary:hover {
   transform: translateY(-1px);

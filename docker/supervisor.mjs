@@ -852,12 +852,14 @@ http
       }
       if (req.method === 'GET' && req.url === '/upgrade') return send(200, await upgradeInfo())
       if (req.method === 'POST' && req.url === '/auto-update') {
+        if (process.env.SV_MANAGED_BUILD === '1') return send(403, { error: 'Updates are managed through Versed Sites image releases.' })
         state.autoUpdate = Boolean(body.enabled)
         saveState()
         log(`automatic updates ${state.autoUpdate ? 'on' : 'off'} (${body.by || 'admin'})`)
         return send(200, await upgradeInfo())
       }
       if (req.method === 'POST' && req.url === '/upgrade') {
+        if (process.env.SV_MANAGED_BUILD === '1') return send(403, { error: 'Updates are managed through Versed Sites image releases.' })
         return send(200, { job: startJob('upgrade', { id, by: body.by }) })
       }
       if (req.method === 'POST' && req.url === '/revert') {
@@ -910,6 +912,7 @@ try {
  * gives versions made before 1.1.4, whose admin has no Update button, the new UltimaPress.
  */
 const autoUpgrade = () => {
+  if (process.env.SV_MANAGED_BUILD === '1') return
   const image = versionOf(APP_DIR)
   const active = state.active
   if (!active || !image) return
@@ -934,7 +937,7 @@ setTimeout(autoUpgrade, Number(process.env.UP_AUTO_UPGRADE_DELAY || 120) * 1000)
  * Update button. A version that failed is not tried again on its own.
  */
 const nightlyUpdate = async () => {
-  if (!state.autoUpdate || job?.state === 'running') return
+  if (process.env.SV_MANAGED_BUILD === '1' || !state.autoUpdate || job?.state === 'running') return
   const hour = new Date().getHours()
   if (!process.env.UP_AUTO_UPDATE_ANYTIME && (hour < 1 || hour >= 5)) return
   const info = await upgradeInfo().catch(() => null)
