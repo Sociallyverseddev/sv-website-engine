@@ -49,12 +49,12 @@ export default buildConfig({
     // Built-in avatar icon: no calls to Gravatar.
     avatar: 'default',
     meta: {
-      titleSuffix: '- UltimaPress',
-      description: 'The admin for your UltimaPress website.',
-      openGraph: { siteName: 'UltimaPress', description: 'The admin for your UltimaPress website.' },
+      titleSuffix: '- Versed Sites',
+      description: 'Manage your website with Versed Sites by Socially Versed.',
+      openGraph: { siteName: 'Versed Sites', description: 'Manage your website with Versed Sites by Socially Versed.' },
       icons: [
-        { rel: 'icon', url: '/favicon.ico' },
-        { rel: 'apple-touch-icon', url: '/apple-touch-icon.png' },
+        { rel: 'icon', url: '/brand/versed-mark.svg' },
+        { rel: 'apple-touch-icon', url: '/brand/versed-mark.svg' },
       ],
     },
     components: {

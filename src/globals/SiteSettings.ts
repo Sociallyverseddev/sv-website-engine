@@ -46,8 +46,8 @@ export const SiteSettings: GlobalConfig = {
         {
           label: 'General',
           fields: [
-            { name: 'siteTitle', type: 'text', defaultValue: 'My UltimaPress Site', required: true },
-            { name: 'tagline', type: 'text', defaultValue: 'Just another UltimaPress site' },
+            { name: 'siteTitle', type: 'text', defaultValue: 'My Versed Website', required: true },
+            { name: 'tagline', type: 'text', defaultValue: 'My website' },
             {
               type: 'row',
               fields: [

@@ -154,10 +154,10 @@ export function BuildWithClaude({
                   <strong>Add it to your AI app</strong>
                   <small>
                     <b>Claude:</b> open <b>Settings → Connectors → Add custom connector</b>, name it
-                    &ldquo;UltimaPress&rdquo; and paste the address.
+                    &ldquo;Versed Sites&rdquo; and paste the address.
                     <br />
                     <b>ChatGPT:</b> turn on Developer mode, then open <b>Settings → Plugins → +</b>,
-                    name it &ldquo;UltimaPress&rdquo;, paste the address and set Authentication to
+                    name it &ldquo;Versed Sites&rdquo;, paste the address and set Authentication to
                     <b> No authentication</b>.
                   </small>
                 </li>
@@ -186,7 +186,7 @@ export function BuildWithClaude({
         <div className="up-claude__body">
           <p className="up-claude__lead">
             For something your site can&apos;t do yet, Claude Code adds it to the site itself.
-            UltimaPress comes with instructions Claude reads first, so new features match your
+            Versed Sites comes with instructions Claude reads first, so new features match your
             templates and keep working after updates.
           </p>
           <ol className="up-claude__steps">
@@ -205,7 +205,7 @@ export function BuildWithClaude({
               <strong>Describe the feature</strong>
               <small>Start your request like this:</small>
               <CopyField
-                value="Read CLAUDE.md first. Then add to my UltimaPress site: "
+                value="Read CLAUDE.md first. Then add to my Versed Sites website: "
                 label="starter prompt"
               />
             </li>

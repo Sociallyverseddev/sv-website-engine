@@ -261,11 +261,11 @@ export function SpineClient({ admin, panels, user }: { admin: string; panels: Sp
       }}
     >
       <div className="up-spine__rail">
-        <Link href={admin} className="up-spine__logo" aria-label="UltimaPress dashboard" prefetch={false}>
-          <img src="/brand/ultimapress-icon-192.png" alt="" width={40} height={40} />
+        <Link href={admin} className="up-spine__logo" aria-label="Versed Sites dashboard" prefetch={false}>
+          <img src="/brand/versed-mark.svg" alt="" width={40} height={40} />
         </Link>
         <button type="button" className="up-spine__mobile" aria-label="Open menu" onClick={() => setSheet(true)}>
-          <img src="/brand/ultimapress-icon-192.png" alt="" width={52} height={52} />
+          <img src="/brand/versed-mark.svg" alt="" width={52} height={52} />
         </button>
 
         <div className="up-spine__line-wrap">
@@ -390,7 +390,7 @@ export function SpineClient({ admin, panels, user }: { admin: string; panels: Sp
       {sheet && (
         <div className="up-spine__sheet" role="dialog" aria-label="Menu">
           <div className="up-spine__sheet-head">
-            <img src="/brand/ultimapress-icon-192.png" alt="" width={36} height={36} />
+            <img src="/brand/versed-mark.svg" alt="" width={36} height={36} />
             <button type="button" className="up-spine__tool" aria-label="Close menu" onClick={() => setSheet(false)}>
               ×
             </button>

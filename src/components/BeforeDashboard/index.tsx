@@ -101,7 +101,7 @@ const BeforeDashboard = async ({ payload, user }: ServerProps) => {
 
   const steps = [
     {
-      done: Boolean(settings.siteTitle && settings.siteTitle !== 'My UltimaPress Site'),
+      done: Boolean(settings.siteTitle && !['My UltimaPress Site', 'My Versed Website'].includes(settings.siteTitle)),
       label: 'Name your site',
       hint: 'Title, tagline and logo',
       href: '/admin/globals/site-settings',
@@ -193,20 +193,20 @@ const BeforeDashboard = async ({ payload, user }: ServerProps) => {
       <section className={`${b}__hero`}>
         <div className={`${b}__hero-glow`} aria-hidden="true" />
         <span className={`${b}__tagline`} aria-hidden="true">
-          Built for what&apos;s next.
+          Build without limits.
         </span>
         <div className={`${b}__hero-top`}>
           <div className={`${b}__hero-intro`}>
             <p className={`${b}__eyebrow`}>{greeting}</p>
             <h1>Welcome back, {firstName.charAt(0).toUpperCase() + firstName.slice(1)}</h1>
             <div className={`${b}__hero-site`}>
-              <strong>{settings.siteTitle || 'Your website'}</strong>
+              <strong>{settings.siteTitle === 'My UltimaPress Site' ? 'My Versed Website' : settings.siteTitle || 'Your website'}</strong>
               <span className={`${b}__badge ${live ? 'is-live' : 'is-off'}`}>
                 <i /> {live ? 'Live' : 'Maintenance mode'}
               </span>
               {version && (
-                <a className={`${b}__badge is-version`} href={RELEASES_URL} target="_blank" rel="noreferrer" title="The UltimaPress version installed on this site">
-                  UltimaPress {version}
+                <a className={`${b}__badge is-version`} href={RELEASES_URL} target="_blank" rel="noreferrer" title="Upstream engine version">
+                  Versed Engine · {version}
                 </a>
               )}
               {update && <UpdateButton target={update} docker={siteCodeAvailable()} href={RELEASES_URL} />}
@@ -250,6 +250,7 @@ const BeforeDashboard = async ({ payload, user }: ServerProps) => {
           ))}
         </div>
       </section>
+      <p className={`${b}__muted`}>Versed Sites by Socially Versed · Based on <a href="https://github.com/mrwebtv/ultimapress" target="_blank" rel="noreferrer">UltimaPress by Mr Web</a></p>
 
       <div className={`${b}__cols ${b}__cols--even`}>
         <div className={`${b}__col`}>
